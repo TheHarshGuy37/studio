@@ -51,10 +51,10 @@ export function RetroType() {
           {status === 'finished' ? (
             <div className="text-center py-12">
               <h2 className="text-2xl font-bold mb-2">Test Complete!</h2>
-              <p className="text-muted-foreground mb-6">Here's how you did:</p>
+              <p className="text-muted-foreground mb-6">Here's your scorecard:</p>
               <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-8">
                  <div className="bg-card p-4 rounded-lg border">
-                    <p className="text-sm text-muted-foreground">WPM</p>
+                    <p className="text-sm text-muted-foreground">Words Per Minute</p>
                     <p className="text-4xl font-bold text-primary">{stats.wpm}</p>
                  </div>
                  <div className="bg-card p-4 rounded-lg border">
