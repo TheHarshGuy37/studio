@@ -37,8 +37,7 @@ export function ResultsHistory({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="h-64">
-          <ScrollArea className="h-full">
+          <ScrollArea className="h-64">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -72,7 +71,6 @@ export function ResultsHistory({
               </TableBody>
             </Table>
           </ScrollArea>
-        </div>
       </CardContent>
       {results.length > 0 && (
         <CardFooter className="justify-end">
