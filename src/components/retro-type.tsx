@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { WordDisplay } from "@/components/word-display";
 import { Keyboard } from "@/components/keyboard";
 import { ResultsHistory } from "@/components/results-history";
-import { Clock, Target, Gauge, RotateCw } from "lucide-react";
+import { Clock, Target, Gauge, RotateCw, Play } from "lucide-react";
 
 function StatsDisplay({ wpm, accuracy, timeLeft }: { wpm: number; accuracy: number; timeLeft: number }) {
   const formatTime = (seconds: number) => {
@@ -42,18 +42,13 @@ function StatsDisplay({ wpm, accuracy, timeLeft }: { wpm: number; accuracy: numb
 }
 
 export function RetroType() {
-  const { status, phrase, typed, timeLeft, stats, lastKeyPressed, results, resetTest, clearResults } = useTypingTest();
+  const { status, phrase, typed, timeLeft, stats, lastKeyPressed, results, resetTest, clearResults, startGame } = useTypingTest();
 
   return (
     <div className="w-full max-w-4xl space-y-8">
       <Card className="shadow-lg border-2 border-primary/20">
         <CardContent className="p-6 md:p-8">
-          {status !== 'finished' ? (
-             <>
-              <StatsDisplay wpm={stats.wpm} accuracy={stats.accuracy} timeLeft={timeLeft} />
-              <WordDisplay phrase={phrase} typed={typed} />
-             </>
-          ) : (
+          {status === 'finished' ? (
             <div className="text-center py-12">
               <h2 className="text-2xl font-bold mb-2">Test Complete!</h2>
               <p className="text-muted-foreground mb-6">Here's how you did:</p>
@@ -72,11 +67,28 @@ export function RetroType() {
                 Play Again
               </Button>
             </div>
+          ) : (
+             <>
+              <StatsDisplay wpm={stats.wpm} accuracy={stats.accuracy} timeLeft={timeLeft} />
+              <WordDisplay phrase={phrase} typed={typed} />
+              {status === 'idle' && (
+                <div className="mt-8 text-center">
+                  <Button onClick={startGame} size="lg">
+                    <Play className="mr-2 h-4 w-4" />
+                    Start Test
+                  </Button>
+                </div>
+              )}
+             </>
           )}
         </CardContent>
-        {status !== 'finished' && (
-            <CardFooter className="p-6 md:p-8 bg-card-foreground/5 border-t">
+        {status === 'running' && (
+            <CardFooter className="p-6 md:p-8 bg-card-foreground/5 border-t justify-between items-center">
                 <Keyboard lastKeyPressed={lastKeyPressed} />
+                <Button onClick={resetTest} variant="outline">
+                  <RotateCw className="mr-2 h-4 w-4" />
+                  Restart
+                </Button>
             </CardFooter>
         )}
       </Card>

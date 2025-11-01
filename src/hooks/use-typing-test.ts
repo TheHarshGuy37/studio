@@ -61,7 +61,7 @@ export function useTypingTest() {
       console.error("Could not clear results from localStorage", error);
     }
   }, []);
-
+  
   const startTimer = useCallback(() => {
     if (timerInterval.current) clearInterval(timerInterval.current);
     timerInterval.current = setInterval(() => {
@@ -75,6 +75,13 @@ export function useTypingTest() {
       });
     }, 1000);
   }, []);
+
+  const startGame = useCallback(() => {
+    if (status === 'idle') {
+      setStatus('running');
+      startTimer();
+    }
+  }, [status, startTimer]);
 
   const resetTest = useCallback(() => {
     setStatus("idle");
@@ -102,15 +109,10 @@ export function useTypingTest() {
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (status === "finished" || e.key.length > 1 && e.key !== 'Backspace' && e.key !== ' ') return;
+      if (status !== 'running' || (e.key.length > 1 && e.key !== 'Backspace' && e.key !== ' ')) return;
       e.preventDefault();
 
       setLastKeyPressed(e.key);
-
-      if (status === "idle") {
-        setStatus("running");
-        startTimer();
-      }
 
       let newTyped = typed;
       if (e.key === "Backspace") {
@@ -135,7 +137,7 @@ export function useTypingTest() {
       setTyped(newTyped);
 
     },
-    [typed, phrase, status, startTimer]
+    [typed, phrase, status]
   );
   
   useEffect(() => {
@@ -169,5 +171,6 @@ export function useTypingTest() {
     results,
     resetTest,
     clearResults,
+    startGame,
   };
 }
